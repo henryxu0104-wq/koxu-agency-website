@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Koxu Agency website</title>
+<meta name="claude:search" content="A one-page website for Koxu Agency, a creator talent management agency, in blue and white. It has a hero with stacked creator phone cards, a scrolling values ticker, an about band, tabbed services for creators and brands, a searchable and filterable creator roster with profile popups, a FAQ, and a contact form that switches fields for creators or brands and submits through Formspree. Like an influencer or talent agency landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--bg2:#eef3ff;--card:#ffffff;--ink:#0a1a3f;--mute:#4a5a7d;--acc:#1f4fff;--acc2:#0b2fb8;--soft:#dbe5ff;--line:#0a1a3f1a;--on:#ffffff}
+:root[data-theme=dark]{color-scheme:dark;--bg:#071233;--bg2:#0c1b48;--card:#102256;--ink:#f2f6ff;--mute:#a9b8de;--acc:#4f7bff;--acc2:#8eaaff;--soft:#1a3175;--line:#ffffff1f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#071233;--bg2:#0c1b48;--card:#102256;--ink:#f2f6ff;--mute:#a9b8de;--acc:#4f7bff;--acc2:#8eaaff;--soft:#1a3175;--line:#ffffff1f}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Syne,Inter,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(40px,7vw,84px);font-weight:800}
+h2{font-size:clamp(32px,4.5vw,52px);font-weight:800}
+h3{font-size:22px;font-weight:600}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;border:0;font-size:16px;cursor:pointer}
+.btn:hover{background:var(--acc2)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--acc);color:var(--acc)}
+.btn[disabled]{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.note{font-size:13px;color:var(--mute)}
+
+header{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:24px;max-width:1240px;margin:auto;padding:12px max(5vw,16px)}
+.logo{font:800 24px Syne,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:24px;height:24px;border-radius:7px;background:var(--acc);display:inline-block;transform:rotate(45deg)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;color:var(--mute);font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
+nav ul a:hover,nav ul a.on{color:var(--ink);border-color:var(--acc)}
+#menu{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;width:44px;height:44px;font-size:20px}
+@media(max-width:760px){nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:16px max(5vw,16px);border-bottom:1px solid var(--line)}nav ul.open{display:flex}#menu{display:block}nav .btn{display:none}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;min-height:min(86vh,820px);background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.hero p{font-size:19px;color:var(--mute)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.stage{position:relative;height:clamp(360px,48vw,560px)}
+.stage::before{content:"";position:absolute;inset:8% 6%;border-radius:50%;background:var(--soft)}
+.phone{position:absolute;width:clamp(150px,17vw,220px);aspect-ratio:9/18;border-radius:28px;padding:10px;background:#0a1a3f;box-shadow:0 30px 60px #0a1a3f40}
+.phone .scr{height:100%;border-radius:20px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:#fff}
+.phone .scr b{font:600 15px Syne,sans-serif}.phone .scr small{font-size:13px;opacity:.9}
+.phone .scr::before{content:"";position:absolute;left:50%;top:8px;width:44px;height:6px;border-radius:9px;background:#0005;transform:translateX(-50%)}
+.p1{left:2%;top:14%;transform:rotate(-9deg)}.p2{left:32%;top:0;z-index:2}.p3{right:0;top:18%;transform:rotate(8deg)}
+.p1 .scr{background:linear-gradient(160deg,#8fb0ff,#1f4fff)}.p2 .scr{background:linear-gradient(160deg,#c9d8ff,#2b5cff)}.p3 .scr{background:linear-gradient(160deg,#6fa0ff,#0b2fb8)}
+.chip{position:absolute;z-index:3;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;box-shadow:0 12px 30px #0a1a3f26}
+.chip strong{display:block;font-family:Syne,sans-serif;font-size:20px;color:var(--acc)}
+.c1{left:0;bottom:6%}.c2{right:4%;bottom:0}
+@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0}.stage{height:380px}.phone{width:140px}}
+
+.ticker{overflow:hidden;background:var(--acc);color:#fff;padding:14px 0;white-space:nowrap}
+.ticker div{display:inline-flex;gap:40px;padding-right:40px;animation:slide 30s linear infinite;font:600 20px Syne,sans-serif}
+.ticker span::after{content:"✦";margin-left:40px;opacity:.7}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}html{scroll-behavior:auto}}
+
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:end}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.stats div{border-top:3px solid var(--acc);padding-top:12px}
+.stats strong{display:block;font:800 clamp(32px,4vw,48px) Syne,sans-serif}
+.stats span{color:var(--mute);font-size:14px}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+
+.alt{background:var(--bg2)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.tabs button,.filters button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true],.filters button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column}
+.card .ic{width:48px;height:48px;border-radius:14px;background:var(--soft);color:var(--acc);display:grid;place-items:center;font:800 20px Syne,sans-serif;margin-bottom:18px}
+.card p{color:var(--mute);font-size:15px;flex:1}
+.card a{font-weight:600;color:var(--acc);text-decoration:none}
+
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 28px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+#q{flex:1 1 220px;max-width:320px}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:16px}
+.tal{border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit}
+.tal:hover{border-color:var(--acc)}
+.tal .ph{aspect-ratio:4/5;display:grid;place-items:center;font:800 44px Syne,sans-serif;color:#fff}
+.tal .tx{padding:12px 14px}
+.tal b{display:block}.tal small{color:var(--mute);font-size:13px}
+#empty{display:none;color:var(--mute)}
+
+dialog{border:0;border-radius:24px;padding:0;max-width:min(440px,92vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 30px 80px #0a1a3f55}
+dialog::backdrop{background:#0a1a3f99}
+dialog .ph{height:200px;display:grid;place-items:center;font:800 64px Syne,sans-serif;color:#fff}
+dialog .in{padding:24px}
+dialog .tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+dialog .tags span{background:var(--soft);color:var(--acc);border-radius:999px;padding:4px 12px;font-size:14px}
+dialog .acts{display:flex;flex-wrap:wrap;gap:10px}
+#close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0a1a3f;font-size:20px;cursor:pointer}
+
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.paths a{display:block;padding:clamp(40px,6vw,88px) max(5vw,16px);text-decoration:none;min-height:320px}
+.paths a:first-child{background:var(--acc);color:#fff}
+.paths a:last-child{background:#0a1a3f;color:#fff}
+.paths p{font-size:18px}
+.paths span{font-weight:600;border-bottom:2px solid currentColor}
+@media(max-width:700px){.paths{grid-template-columns:1fr}.paths a{min-height:0}}
+
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font:600 19px Syne,sans-serif;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--acc);font-size:26px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);padding-bottom:12px}
+
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px}
+form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input,textarea,select{font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.seg{display:flex;gap:6px;background:var(--bg2);border-radius:999px;padding:5px;width:fit-content;max-width:100%;flex-wrap:wrap}
+.seg label{display:block;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;color:var(--ink);font-weight:500}
+.seg input:checked+span{background:var(--acc);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+#status{margin:0;font-weight:600}
+#status.ok{color:var(--acc)}#status.err{color:#c62828}
+.hp{position:absolute;left:-9999px}
+@media(max-width:760px){.contact,.row{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);background:var(--bg2)}
+.foot{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:32px}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.foot ul a{color:var(--mute);text-decoration:none}
+.foot ul a:hover{color:var(--acc)}
+.foot h4{margin:0 0 12px;font-size:15px}
+.legal{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
+#top-btn{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 10px 24px #0a1a3f40;opacity:0;pointer-events:none;transition:opacity .2s}
+#top-btn.show{opacity:1;pointer-events:auto}
+@media(max-width:760px){.foot{grid-template-columns:repeat(2,minmax(0,1fr))}.foot>div:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+
+<header>
+<nav aria-label="Main">
+  <a class="logo" href="#home"><i></i>Koxu</a>
+  <button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+  <ul id="links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#creators">Creators</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="btn" href="#contact" data-type="brand">Work with us</a>
+</nav>
+</header>
+
+<main>
+<section class="band hero" id="home">
+  <div>
+    <h1>Koxu Agency</h1>
+    <p>Creator management for the next wave of beauty, lifestyle and fashion talent. We run the business side so creators can stay focused on making things people love.</p>
+    <div class="ctas">
+      <a class="btn" href="#contact" data-type="creator">I'm a creator</a>
+      <a class="btn ghost" href="#contact" data-type="brand">I'm a brand</a>
+    </div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="phone p1"><div class="scr"><b>@creator.one</b><small>Beauty</small></div></div>
+    <div class="phone p2"><div class="scr"><b>@creator.two</b><small>Fashion</small></div></div>
+    <div class="phone p3"><div class="scr"><b>@creator.three</b><small>Lifestyle</small></div></div>
+    <div class="chip c1"><strong>New deal</strong>Skincare launch campaign</div>
+    <div class="chip c2"><strong>Brand match</strong>Content strategy call booked</div>
+  </div>
+</section>
+
+<div class="ticker" aria-label="What we stand for"><div id="tick"></div></div>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>A home base for creators</h2>
+      <p>Placeholder: tell your story here. Where you're based, who you work with, and why you and your co-founder started Koxu. Talk about representation, brand deals and content strategy, and what makes your approach different.</p>
+      <a class="btn ghost" href="#contact">Meet the founders</a>
+    </div>
+    <div class="stats">
+      <div><strong id="s-creators">0</strong><span>Creators on the roster</span></div>
+      <div><strong id="s-niches">0</strong><span>Niches covered</span></div>
+      <div><strong>2026</strong><span>Founded</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="services">
+  <div class="wrap">
+    <h2>What we do</h2>
+    <p>Two sides of the same partnership. Switch to see services for each.</p>
+    <div class="tabs" role="tablist" aria-label="Services for">
+      <button role="tab" id="t-creators" aria-selected="true" data-k="creators">For creators</button>
+      <button role="tab" id="t-brands" aria-selected="false" data-k="brands">For brands</button>
+    </div>
+    <div class="grid" id="svcGrid" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="band" id="creators">
+  <div class="wrap">
+    <div class="rhead">
+      <div><h2>Our creators</h2><p>A growing roster of voices across beauty, fashion, lifestyle and wellness. Tap a creator to see their profile.</p></div>
+      <a class="btn ghost" href="#contact" data-type="creator">Join the roster</a>
+    </div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search creators" aria-label="Search creators">
+      <div class="filters" id="filters" role="group" aria-label="Filter by niche"></div>
+    </div>
+    <div class="roster" id="roster"></div>
+    <p id="empty">No creators match that search.</p>
+    <p class="note" style="margin-top:16px">Sample creators shown as placeholders. Edit the roster list in the script to add your real talent.</p>
+  </div>
+</section>
+
+<dialog id="profile" aria-labelledby="p-name">
+  <button id="close" aria-label="Close profile">✕</button>
+  <div class="ph" id="p-ph"></div>
+  <div class="in">
+    <h3 id="p-name"></h3>
+    <p id="p-bio" style="color:var(--mute)"></p>
+    <div class="tags" id="p-tags"></div>
+    <div class="acts">
+      <a class="btn" id="p-book" href="#contact" data-type="brand">Book this creator</a>
+      <a class="btn ghost" id="p-ig" href="#" rel="noopener">Instagram</a>
+      <a class="btn ghost" id="p-tt" href="#" rel="noopener">TikTok</a>
+    </div>
+  </div>
+</dialog>
+
+<section class="paths" id="paths">
+  <a href="#contact" data-type="creator"><h2>Creators</h2><p>Grow your audience, land better deals and build a business around your content.</p><span>Apply to join</span></a>
+  <a href="#contact" data-type="brand"><h2>Brands</h2><p>Work with creators who fit your product and run campaigns end to end with us.</p><span>Start a campaign</span></a>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faq">
+    <h2>Questions</h2>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<section class="band alt" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Let's talk</h2>
+      <p>Whether you're a creator looking for management or a brand planning a campaign, send us a note and we'll get back to you.</p>
+      <p class="note" id="mail"></p>
+    </div>
+    <form id="form" novalidate>
+      <div class="seg" role="radiogroup" aria-label="I am a">
+        <label><input type="radio" name="type" value="creator" id="r-creator" checked><span>I'm a creator</span></label>
+        <label><input type="radio" name="type" value="brand" id="r-brand"><span>I'm a brand</span></label>
+      </div>
+      <div class="row">
+        <label>Name<input id="f-name" name="name" required autocomplete="name"></label>
+        <label>Email<input id="f-email" name="email" type="email" required autocomplete="email"></label>
+      </div>
+      <div class="row" data-for="creator">
+        <label>Main handle<input id="f-handle" name="handle" placeholder="@yourname"></label>
+        <label>Main platform<select id="f-platform" name="platform"><option>TikTok</option><option>Instagram</option><option>YouTube</option><option>Other</option></select></label>
+      </div>
+      <div class="row" data-for="creator">
+        <label>Followers<select id="f-size" name="followers"><option>Under 10K</option><option>10K to 100K</option><option>100K to 500K</option><option>500K+</option></select></label>
+        <label>Niche<select id="f-niche" name="niche"></select></label>
+      </div>
+      <div class="row" data-for="brand" hidden>
+        <label>Company<input id="f-company" name="company" autocomplete="organization"></label>
+        <label>Budget<select id="f-budget" name="budget"><option>Under $5K</option><option>$5K to $25K</option><option>$25K to $100K</option><option>$100K+</option></select></label>
+      </div>
+      <label>Message<textarea id="f-msg" name="message" placeholder="Tell us a bit about you"></textarea></label>
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div><button class="btn" type="submit" id="send">Send message</button></div>
+      <p id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="logo" href="#home"><i></i>Koxu</a><p class="note" style="margin-top:12px">Creator management and brand partnerships.</p></div>
+      <div><h4>Agency</h4><ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#creators">Creators</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Work with us</h4><ul><li><a href="#contact" data-type="creator">For creators</a></li><li><a href="#contact" data-type="brand">For brands</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Follow</h4><ul id="social"></ul></div>
+    </div>
+    <div class="legal"><span>© <span id="yr"></span> Koxu Agency</span><span>Privacy · Terms</span></div>
+  </div>
+</footer>
+
+<button id="top-btn" aria-label="Back to top">↑</button>
+
+<script>
+{
+/* ===== EDIT THESE ===== */
+const CONFIG={
+  formspreeId:"YOUR_FORM_ID",          // from formspree.io, e.g. "xyzabcd"
+  email:"hello@koxu.agency",            // placeholder address
+  social:{Instagram:"https://instagram.com/",TikTok:"https://tiktok.com/",LinkedIn:"https://linkedin.com/"}
+};
+const ROSTER=[ // sample creators: replace with your real talent
+  {h:"creator.one",n:["Beauty","Skincare"],bio:"Everyday makeup tutorials and honest product reviews.",ig:"",tt:""},
+  {h:"creator.two",n:["Fashion"],bio:"Thrifted outfits, styling tips and try-on hauls.",ig:"",tt:""},
+  {h:"creator.three",n:["Lifestyle"],bio:"Day-in-the-life vlogs and apartment content.",ig:"",tt:""},
+  {h:"creator.four",n:["Skincare","Wellness"],bio:"Routines for sensitive skin and self-care.",ig:"",tt:""},
+  {h:"creator.five",n:["Beauty","Fashion"],bio:"Editorial looks and get-ready-with-me videos.",ig:"",tt:""},
+  {h:"creator.six",n:["Wellness"],bio:"Fitness, food and mindful routines.",ig:"",tt:""},
+  {h:"creator.seven",n:["Fashion","Lifestyle"],bio:"Street style, travel and city guides.",ig:"",tt:""},
+  {h:"creator.eight",n:["Lifestyle","Beauty"],bio:"Comedy skits mixed with beauty content.",ig:"",tt:""}
+];
+const SERVICES={
+  creators:[["M","Talent management","Day-to-day management, negotiation and long-term career planning."],["C","Content strategy","Planning, posting cadence and platform growth across TikTok, Instagram and YouTube."],["D","Brand deals","We find, pitch and close partnerships that fit your audience."],["P","Production support","Shoots, editing and creative help when you need extra hands."]],
+  brands:[["I","Influencer campaigns","Matching your product with the right creators and running the campaign end to end."],["S","Creator sourcing","Shortlists of vetted creators by niche, audience and budget."],["U","UGC and content","Content made by creators for your own ads and channels."],["E","Events and activations","On-the-ground launches, pop-ups and campus activations."]]
+};
+const FAQ=[
+  ["How do I join as a creator?","Fill in the contact form with your handle and platform. We review every application and reply if it's a fit."],
+  ["Is there a follower minimum?","Placeholder: set your own rule here, for example no hard minimum if engagement and content quality are strong."],
+  ["How do you get paid?","Placeholder: explain your commission model, for example a percentage of the deals we bring in."],
+  ["What do brands need to get started?","Your product, goals and budget range. We'll come back with a creator shortlist and a plan."]
+];
+const VALUES=["Creator-first management","Honest, open deals","Brand partnerships","Content strategy","Built to grow with you"];
+/* ====================== */
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const GR=["#8fb0ff,#1f4fff","#c9d8ff,#2b5cff","#6fa0ff,#0b2fb8","#a8c4ff,#3a6bff","#5c8cff,#0a1a3f","#b5ccff,#1a3fd6"];
+const niches=[...new Set(ROSTER.flatMap(r=>r.n))];
+
+$('tick').innerHTML=[...VALUES,...VALUES].map(v=>`<span>${esc(v)}</span>`).join('');
+$('yr').textContent=new Date().getFullYear();
+$('mail').textContent=CONFIG.email;
+$('social').innerHTML=Object.entries(CONFIG.social).map(([k,u])=>`<li><a href="${esc(u)}" rel="noopener">${esc(k)}</a></li>`).join('');
+$('f-niche').innerHTML=niches.map(n=>`<option>${esc(n)}</option>`).join('');
+
+/* count-up stats */
+const count=(el,to)=>{let i=0;const step=()=>{i=Math.min(to,i+1);el.textContent=i;if(i<to)setTimeout(step,60)};step()};
+count($('s-creators'),ROSTER.length);count($('s-niches'),niches.length);
+
+/* services tabs */
+const showSvc=k=>{$('svcGrid').innerHTML=SERVICES[k].map(([i,t,d])=>`<div class="card"><div class="ic">${i}</div><h3>${t}</h3><p>${d}</p><a href="#contact" data-type="${k==='brands'?'brand':'creator'}">Get started</a></div>`).join('');document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k))};
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>showSvc(b.dataset.k)));
+showSvc('creators');
+
+/* roster: filter + search + profile */
+let cat="All",q="";
+const render=()=>{
+  $('filters').innerHTML=["All",...niches].map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  const list=ROSTER.map((r,i)=>({...r,i})).filter(r=>(cat==="All"||r.n.includes(cat))&&r.h.toLowerCase().includes(q));
+  $('roster').innerHTML=list.map(r=>`<button class="tal" data-i="${r.i}"><div class="ph" style="background:linear-gradient(160deg,${GR[r.i%GR.length]})">${esc(r.h[0].toUpperCase())}</div><div class="tx"><b>@${esc(r.h)}</b><small>${esc(r.n.join(' · '))}</small></div></button>`).join('');
+  $('empty').style.display=list.length?'none':'block';
+};
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;render()}});
+$('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase().replace(/^@/,'');render()});
+render();
+
+const dlg=$('profile');
+$('roster').addEventListener('click',e=>{
+  const b=e.target.closest('.tal');if(!b)return;
+  const r=ROSTER[b.dataset.i];
+  $('p-ph').style.background=`linear-gradient(160deg,${GR[b.dataset.i%GR.length]})`;
+  $('p-ph').textContent=r.h[0].toUpperCase();
+  $('p-name').textContent='@'+r.h;
+  $('p-bio').textContent=r.bio;
+  $('p-tags').innerHTML=r.n.map(n=>`<span>${esc(n)}</span>`).join('');
+  [['p-ig',r.ig],['p-tt',r.tt]].forEach(([id,u])=>{$(id).hidden=!u;if(u)$(id).href=u});
+  if(dlg.showModal)dlg.showModal();
+});
+$('close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('p-book').addEventListener('click',()=>{dlg.close();$('f-msg').value=`Interested in working with @${$('p-name').textContent.slice(1)}.`});
+
+/* FAQ */
+$('faqList').innerHTML=FAQ.map(([qq,a])=>`<details><summary>${esc(qq)}</summary><p>${esc(a)}</p></details>`).join('');
+
+/* form: creator/brand fields */
+const setType=t=>{
+  $('r-'+t).checked=true;
+  document.querySelectorAll('[data-for]').forEach(el=>el.hidden=el.dataset.for!==t);
+  $('f-msg').placeholder=t==='brand'?'Tell us about your product, goals and timeline':'Tell us about your content and what you are looking for';
+};
+document.querySelectorAll('input[name=type]').forEach(r=>r.addEventListener('change',()=>setType(r.value)));
+document.addEventListener('click',e=>{const a=e.target.closest('[data-type]');if(a&&a.tagName!=='INPUT')setType(a.dataset.type)});
+
+/* form: Formspree submit */
+const st=$('status'),form=$('form');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  st.className='';
+  const name=$('f-name').value.trim(),email=$('f-email').value.trim();
+  if(!name||!/^\S+@\S+\.\S+$/.test(email)){st.className='err';st.textContent='Please add your name and a valid email.';return}
+  if(CONFIG.formspreeId==='YOUR_FORM_ID'){st.className='err';st.textContent='Form not connected yet: add your Formspree form ID in the script.';return}
+  const data=new FormData(form);
+  form.querySelectorAll('[data-for][hidden] [name]').forEach(el=>data.delete(el.name));
+  data.append('_subject',`New ${data.get('type')} inquiry from ${name}`);
+  $('send').disabled=true;$('send').textContent='Sending…';
+  try{
+    const res=await fetch('https://formspree.io/f/'+CONFIG.formspreeId,{method:'POST',body:data,headers:{Accept:'application/json'}});
+    if(!res.ok)throw 0;
+    form.reset();setType('creator');st.className='ok';st.textContent="Thanks! We got your message and will be in touch soon.";
+  }catch{st.className='err';st.textContent=`Something went wrong. Please email us at ${CONFIG.email}.`}
+  finally{$('send').disabled=false;$('send').textContent='Send message'}
+});
+
+/* nav: mobile menu, active section, back to top */
+const menu=$('menu'),links=$('links');
+menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
+const navObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['about','services','creators','faq','contact'].forEach(id=>navObs.observe($(id)));
+const tb=$('top-btn');
+addEventListener('scroll',()=>tb.classList.toggle('show',scrollY>700),{passive:true});
+tb.addEventListener('click',()=>scrollTo({top:0}));
+}
+</script>
+</body>
+</html>
