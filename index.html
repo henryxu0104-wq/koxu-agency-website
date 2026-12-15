@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Koxu Agency website</title>
-<meta name="claude:search" content="A one-page website for Koxu Agency, a creator talent management agency, in blue and white. It has a hero with stacked creator phone cards, a scrolling values ticker, an about band, tabbed services for creators and brands, a searchable and filterable creator roster with profile popups, a FAQ, and a contact form that switches fields for creators or brands and submits through Formspree. Like an influencer or talent agency landing page.">
+<title>KoXu Agency</title>
+<meta name="claude:search" content="A one-page website for KoXu Agency, a creator talent management agency, in blue and white. It has a hero with stacked creator phone cards, a scrolling values ticker, an about band, tabbed services for creators and brands, a searchable and filterable creator roster with profile popups, a FAQ, and a contact form that switches fields for creators or brands and submits through Formspree. Like an influencer or talent agency landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#ffffff;--bg2:#eef3ff;--card:#ffffff;--ink:#0a1a3f;--mute:#4a5a7d;--acc:#1f4fff;--acc2:#0b2fb8;--soft:#dbe5ff;--line:#0a1a3f1a;--on:#ffffff}
 :root[data-theme=dark]{color-scheme:dark;--bg:#071233;--bg2:#0c1b48;--card:#102256;--ink:#f2f6ff;--mute:#a9b8de;--acc:#4f7bff;--acc2:#8eaaff;--soft:#1a3175;--line:#ffffff1f}
@@ -14,9 +14,9 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Syne,Inter,sans-serif;line-height:1.05;margin:0 0 .4em}
-h1{font-size:clamp(40px,7vw,84px);font-weight:800}
-h2{font-size:clamp(32px,4.5vw,52px);font-weight:800}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(40px,6vw,72px);font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.025em}
 h3{font-size:22px;font-weight:600}
 p{margin:0 0 1em;max-width:62ch}
 a{color:inherit}
@@ -32,7 +32,7 @@ a{color:inherit}
 
 header{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav{display:flex;align-items:center;gap:24px;max-width:1240px;margin:auto;padding:12px max(5vw,16px)}
-.logo{font:800 24px Syne,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo{font:800 24px "Plus Jakarta Sans",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
 .logo i{width:24px;height:24px;border-radius:7px;background:var(--acc);display:inline-block;transform:rotate(45deg)}
 nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
 nav ul a{text-decoration:none;color:var(--mute);font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
@@ -40,24 +40,27 @@ nav ul a:hover,nav ul a.on{color:var(--ink);border-color:var(--acc)}
 #menu{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;width:44px;height:44px;font-size:20px}
 @media(max-width:760px){nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:16px max(5vw,16px);border-bottom:1px solid var(--line)}nav ul.open{display:flex}#menu{display:block}nav .btn{display:none}}
 
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;min-height:min(86vh,820px);background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.hero{padding-inline:max(5vw,16px,calc((100% - 1240px)/2));display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;min-height:min(80vh,720px);background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
 .hero p{font-size:19px;color:var(--mute)}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.stage{position:relative;height:clamp(360px,48vw,560px)}
+.stage{position:relative;height:clamp(340px,40vw,500px);max-width:560px;width:100%;margin-left:auto}
 .stage::before{content:"";position:absolute;inset:8% 6%;border-radius:50%;background:var(--soft)}
-.phone{position:absolute;width:clamp(150px,17vw,220px);aspect-ratio:9/18;border-radius:28px;padding:10px;background:#0a1a3f;box-shadow:0 30px 60px #0a1a3f40}
+.phone{position:absolute;width:clamp(140px,15vw,200px);aspect-ratio:9/18;border-radius:28px;padding:10px;background:#0a1a3f;box-shadow:0 30px 60px #0a1a3f40}
 .phone .scr{height:100%;border-radius:20px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:#fff}
-.phone .scr b{font:600 15px Syne,sans-serif}.phone .scr small{font-size:13px;opacity:.9}
+.phone .scr b{font:600 15px "Plus Jakarta Sans",sans-serif}.phone .scr small{font-size:13px;opacity:.9}
 .phone .scr::before{content:"";position:absolute;left:50%;top:8px;width:44px;height:6px;border-radius:9px;background:#0005;transform:translateX(-50%)}
 .p1{left:2%;top:14%;transform:rotate(-9deg)}.p2{left:32%;top:0;z-index:2}.p3{right:0;top:18%;transform:rotate(8deg)}
 .p1 .scr{background:linear-gradient(160deg,#8fb0ff,#1f4fff)}.p2 .scr{background:linear-gradient(160deg,#c9d8ff,#2b5cff)}.p3 .scr{background:linear-gradient(160deg,#6fa0ff,#0b2fb8)}
 .chip{position:absolute;z-index:3;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;box-shadow:0 12px 30px #0a1a3f26}
-.chip strong{display:block;font-family:Syne,sans-serif;font-size:20px;color:var(--acc)}
+.chip strong{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:20px;color:var(--acc)}
 .c1{left:0;bottom:6%}.c2{right:4%;bottom:0}
-@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0}.stage{height:380px}.phone{width:140px}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0;gap:24px;padding-top:40px}.hero p{font-size:17px}.hero .ctas{margin-top:20px}.hero .ctas .btn{flex:1 1 140px}
+.stage{height:350px;max-width:360px;margin-inline:auto}.phone{width:118px;border-radius:22px;padding:7px}.phone .scr{border-radius:16px;padding:10px}.phone .scr b{font-size:12px}.phone .scr small{font-size:11px}
+.p1{left:0;top:8%}.p2{left:calc(50% - 59px)}.p3{right:0;top:12%}
+.chip{font-size:12px;padding:8px 10px}.chip strong{font-size:15px}.c1{left:0;bottom:0}.c2{right:0;bottom:0}.c2{display:none}}
 
 .ticker{overflow:hidden;background:var(--acc);color:#fff;padding:14px 0;white-space:nowrap}
-.ticker div{display:inline-flex;gap:40px;padding-right:40px;animation:slide 30s linear infinite;font:600 20px Syne,sans-serif}
+.ticker div{display:inline-flex;gap:40px;padding-right:40px;animation:slide 30s linear infinite;font:600 20px "Plus Jakarta Sans",sans-serif}
 .ticker span::after{content:"✦";margin-left:40px;opacity:.7}
 @keyframes slide{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.ticker div{animation:none}html{scroll-behavior:auto}}
@@ -65,7 +68,7 @@ nav ul a:hover,nav ul a.on{color:var(--ink);border-color:var(--acc)}
 .about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:end}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .stats div{border-top:3px solid var(--acc);padding-top:12px}
-.stats strong{display:block;font:800 clamp(32px,4vw,48px) Syne,sans-serif}
+.stats strong{display:block;font:800 clamp(32px,4vw,48px) "Plus Jakarta Sans",sans-serif}
 .stats span{color:var(--mute);font-size:14px}
 @media(max-width:760px){.about{grid-template-columns:1fr}}
 
@@ -75,7 +78,7 @@ nav ul a:hover,nav ul a.on{color:var(--ink);border-color:var(--acc)}
 .tabs button[aria-selected=true],.filters button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column}
-.card .ic{width:48px;height:48px;border-radius:14px;background:var(--soft);color:var(--acc);display:grid;place-items:center;font:800 20px Syne,sans-serif;margin-bottom:18px}
+.card .ic{width:48px;height:48px;border-radius:14px;background:var(--soft);color:var(--acc);display:grid;place-items:center;font:800 20px "Plus Jakarta Sans",sans-serif;margin-bottom:18px}
 .card p{color:var(--mute);font-size:15px;flex:1}
 .card a{font-weight:600;color:var(--acc);text-decoration:none}
 
@@ -86,14 +89,17 @@ nav ul a:hover,nav ul a.on{color:var(--ink);border-color:var(--acc)}
 .roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:16px}
 .tal{border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit}
 .tal:hover{border-color:var(--acc)}
-.tal .ph{aspect-ratio:4/5;display:grid;place-items:center;font:800 44px Syne,sans-serif;color:#fff}
+.tal .ph{aspect-ratio:4/5;display:grid;place-items:center;font:800 44px "Plus Jakarta Sans",sans-serif;color:#fff}
 .tal .tx{padding:12px 14px}
 .tal b{display:block}.tal small{color:var(--mute);font-size:13px}
 #empty{display:none;color:var(--mute)}
+@media(max-width:760px){.roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tal .ph{aspect-ratio:1;font-size:34px}.tal .tx{padding:10px}.tal b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tal small{font-size:12px}
+.tools{margin:16px 0 20px}#q{max-width:none;flex-basis:100%}.filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin-inline:-4px;padding-inline:4px}.filters button{flex:none;min-height:40px;padding:0 16px}
+.ticker div{font-size:16px}.stats strong{font-size:30px}.card{padding:20px}.band{padding-block:48px}}
 
 dialog{border:0;border-radius:24px;padding:0;max-width:min(440px,92vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 30px 80px #0a1a3f55}
 dialog::backdrop{background:#0a1a3f99}
-dialog .ph{height:200px;display:grid;place-items:center;font:800 64px Syne,sans-serif;color:#fff}
+dialog .ph{height:200px;display:grid;place-items:center;font:800 64px "Plus Jakarta Sans",sans-serif;color:#fff}
 dialog .in{padding:24px}
 dialog .tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
 dialog .tags span{background:var(--soft);color:var(--acc);border-radius:999px;padding:4px 12px;font-size:14px}
@@ -110,7 +116,7 @@ dialog .acts{display:flex;flex-wrap:wrap;gap:10px}
 
 .faq{max-width:820px}
 details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font:600 19px Syne,sans-serif;min-height:44px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font:600 19px "Plus Jakarta Sans",sans-serif;min-height:44px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--acc);font-size:26px;line-height:1}
 details[open] summary::after{content:"–"}
@@ -150,7 +156,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2)}
 
 <header>
 <nav aria-label="Main">
-  <a class="logo" href="#home"><i></i>Koxu</a>
+  <a class="logo" href="#home"><i></i>KoXu</a>
   <button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
   <ul id="links">
     <li><a href="#about">About</a></li>
@@ -166,7 +172,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2)}
 <main>
 <section class="band hero" id="home">
   <div>
-    <h1>Koxu Agency</h1>
+    <h1>KoXu Agency</h1>
     <p>Creator management for the next wave of beauty, lifestyle and fashion talent. We run the business side so creators can stay focused on making things people love.</p>
     <div class="ctas">
       <a class="btn" href="#contact" data-type="creator">I'm a creator</a>
@@ -188,7 +194,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2)}
   <div class="wrap about">
     <div>
       <h2>A home base for creators</h2>
-      <p>Placeholder: tell your story here. Where you're based, who you work with, and why you and your co-founder started Koxu. Talk about representation, brand deals and content strategy, and what makes your approach different.</p>
+      <p>Placeholder: tell your story here. Where you're based, who you work with, and why you and your co-founder started KoXu. Talk about representation, brand deals and content strategy, and what makes your approach different.</p>
       <a class="btn ghost" href="#contact">Meet the founders</a>
     </div>
     <div class="stats">
@@ -294,12 +300,12 @@ footer{border-top:1px solid var(--line);background:var(--bg2)}
 <footer class="band">
   <div class="wrap">
     <div class="foot">
-      <div><a class="logo" href="#home"><i></i>Koxu</a><p class="note" style="margin-top:12px">Creator management and brand partnerships.</p></div>
+      <div><a class="logo" href="#home"><i></i>KoXu</a><p class="note" style="margin-top:12px">Creator management and brand partnerships.</p></div>
       <div><h4>Agency</h4><ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#creators">Creators</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div><h4>Work with us</h4><ul><li><a href="#contact" data-type="creator">For creators</a></li><li><a href="#contact" data-type="brand">For brands</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div><h4>Follow</h4><ul id="social"></ul></div>
     </div>
-    <div class="legal"><span>© <span id="yr"></span> Koxu Agency</span><span>Privacy · Terms</span></div>
+    <div class="legal"><span>© <span id="yr"></span> KoXu Agency</span><span>Privacy · Terms</span></div>
   </div>
 </footer>
 

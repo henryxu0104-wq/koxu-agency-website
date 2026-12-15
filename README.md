@@ -1,4 +1,4 @@
-# Koxu Agency website
+# KoXu Agency website
 
 A single-page site: everything lives in `index.html` (HTML, CSS and JavaScript in one file). No build step.
 
