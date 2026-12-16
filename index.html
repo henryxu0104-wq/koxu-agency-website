@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KoXu Agency</title>
-<meta name="claude:search" content="A one-page website for KoXu Agency, a creator talent management agency, in blue and white. It has a hero with stacked creator phone cards, a scrolling values ticker, an about band, tabbed services for creators and brands, a searchable and filterable creator roster with profile popups, a FAQ, and a contact form that switches fields for creators or brands and submits through Formspree. Like an influencer or talent agency landing page.">
+<meta name="claude:search" content="A one-page website for KoXu Agency, a creator talent management agency, in blue and white. It has a hero with stacked creator phone cards, a scrolling values ticker, an about band, tabbed services for creators and brands, a searchable and filterable creator roster with profile popups, a FAQ, and a contact form that switches fields for creators or brands and saves applications to a Google Sheet. Like an influencer or talent agency landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -138,6 +138,12 @@ textarea{min-height:120px;resize:vertical}
 #status{margin:0;font-weight:600}
 #status.ok{color:var(--acc)}#status.err{color:#c62828}
 .hp{position:absolute;left:-9999px}
+.hint{font-size:12.5px;color:var(--mute);opacity:.85;margin-top:-2px}
+label.req::after{content:""}
+.req>span.l::after{content:" *";color:var(--acc)}
+.check{display:flex;grid-template-columns:none;gap:12px;align-items:flex-start;font-size:14px;color:var(--ink);cursor:pointer;line-height:1.45}
+.check input{width:20px;height:20px;min-height:0;flex:none;margin:1px 0 0;accent-color:var(--acc);padding:0}
+input:invalid.touched,select:invalid.touched{border-color:#e5484d}
 @media(max-width:760px){.contact,.row{grid-template-columns:1fr}}
 
 footer{border-top:1px solid var(--line);background:var(--bg2)}
@@ -273,22 +279,24 @@ footer{border-top:1px solid var(--line);background:var(--bg2)}
         <label><input type="radio" name="type" value="brand" id="r-brand"><span>I'm a brand</span></label>
       </div>
       <div class="row">
-        <label>Name<input id="f-name" name="name" required autocomplete="name"></label>
-        <label>Email<input id="f-email" name="email" type="email" required autocomplete="email"></label>
+        <label class="req"><span class="l">Name</span><input id="f-name" name="name" required autocomplete="name"></label>
+        <label class="req"><span class="l">Email</span><input id="f-email" name="email" type="email" required autocomplete="email"></label>
       </div>
       <div class="row" data-for="creator">
-        <label>Main handle<input id="f-handle" name="handle" placeholder="@yourname"></label>
-        <label>Main platform<select id="f-platform" name="platform"><option>TikTok</option><option>Instagram</option><option>YouTube</option><option>Other</option></select></label>
+        <label class="req"><span class="l">Main handle</span><input id="f-handle" name="handle" placeholder="@yourname"></label>
+        <label class="req"><span class="l">Main platform</span><select id="f-platform" name="platform"><option>TikTok</option><option>Instagram</option><option>YouTube</option><option>Twitch</option><option>X (Twitter)</option><option>Other</option></select></label>
       </div>
       <div class="row" data-for="creator">
-        <label>Followers<select id="f-size" name="followers"><option>Under 10K</option><option>10K to 100K</option><option>100K to 500K</option><option>500K+</option></select></label>
-        <label>Niche<select id="f-niche" name="niche"></select></label>
+        <label class="req"><span class="l">Followers on main platform</span><input id="f-followers" name="followers" inputmode="numeric" placeholder="e.g. 24,500 or 24.5K" autocomplete="off"><span class="hint">Your exact count. You can type 24500, 24,500 or 24.5K.</span></label>
+        <label class="req"><span class="l">Niche</span><select id="f-niche" name="niche"></select><span class="hint">Pick the one that closest represents your niche.</span></label>
       </div>
+      <label data-for="creator">Link to your profile<input id="f-link" name="link" type="url" placeholder="https://www.tiktok.com/@yourname" autocomplete="url"></label>
       <div class="row" data-for="brand" hidden>
-        <label>Company<input id="f-company" name="company" autocomplete="organization"></label>
+        <label class="req"><span class="l">Company</span><input id="f-company" name="company" autocomplete="organization"></label>
         <label>Budget<select id="f-budget" name="budget"><option>Under $5K</option><option>$5K to $25K</option><option>$25K to $100K</option><option>$100K+</option></select></label>
       </div>
-      <label>Message<textarea id="f-msg" name="message" placeholder="Tell us a bit about you"></textarea></label>
+      <label>A short message or anything else we need to know<textarea id="f-msg" name="message" placeholder="Optional"></textarea></label>
+      <label class="check"><input type="checkbox" id="f-consent" name="consent" value="yes" required><span>I agree that KoXu Agency can email me about my application and future brand opportunities. *</span></label>
       <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div><button class="btn" type="submit" id="send">Send message</button></div>
       <p id="status" role="status"></p>
@@ -315,7 +323,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2)}
 {
 /* ===== EDIT THESE ===== */
 const CONFIG={
-  formspreeId:"YOUR_FORM_ID",          // from formspree.io, e.g. "xyzabcd"
+  sheetUrl:"YOUR_SCRIPT_URL",          // Google Apps Script web app URL (ends in /exec)
   email:"hello@koxu.agency",            // placeholder address
   social:{Instagram:"https://instagram.com/",TikTok:"https://tiktok.com/",LinkedIn:"https://linkedin.com/"}
 };
@@ -339,6 +347,7 @@ const FAQ=[
   ["How do you get paid?","Placeholder: explain your commission model, for example a percentage of the deals we bring in."],
   ["What do brands need to get started?","Your product, goals and budget range. We'll come back with a creator shortlist and a plan."]
 ];
+const NICHES=["Animals & Pets","Anime & Pop Culture","Art & Design","ASMR","Beauty & Makeup","Books","Business & Entrepreneurship","Cars & Automotive","Comedy & Entertainment","Dance","DIY & Crafts","Education","Family & Parenting","Fashion & Style","Finance & Investing","Fitness & Health","Food & Cooking","Gaming","Home & Interior","Lifestyle & Vlogs","Mental Health & Wellness","Music","Outdoors & Adventure","Photography & Film","Relationships","Skincare","Sports","Sustainability","Tech","Travel","UGC Creator","Other"];
 const VALUES=["Creator-first management","Honest, open deals","Brand partnerships","Content strategy","Built to grow with you"];
 /* ====================== */
 
@@ -351,7 +360,7 @@ $('tick').innerHTML=[...VALUES,...VALUES].map(v=>`<span>${esc(v)}</span>`).join(
 $('yr').textContent=new Date().getFullYear();
 $('mail').textContent=CONFIG.email;
 $('social').innerHTML=Object.entries(CONFIG.social).map(([k,u])=>`<li><a href="${esc(u)}" rel="noopener">${esc(k)}</a></li>`).join('');
-$('f-niche').innerHTML=niches.map(n=>`<option>${esc(n)}</option>`).join('');
+$('f-niche').innerHTML='<option value="" disabled selected>Choose your niche</option>'+NICHES.map(n=>`<option>${esc(n)}</option>`).join('');
 
 /* count-up stats */
 const count=(el,to)=>{let i=0;const step=()=>{i=Math.min(to,i+1);el.textContent=i;if(i<to)setTimeout(step,60)};step()};
@@ -397,27 +406,37 @@ $('faqList').innerHTML=FAQ.map(([qq,a])=>`<details><summary>${esc(qq)}</summary>
 const setType=t=>{
   $('r-'+t).checked=true;
   document.querySelectorAll('[data-for]').forEach(el=>el.hidden=el.dataset.for!==t);
-  $('f-msg').placeholder=t==='brand'?'Tell us about your product, goals and timeline':'Tell us about your content and what you are looking for';
+  $('f-msg').placeholder=t==='brand'?'Optional: your product, goals and timeline':'Optional';
 };
 document.querySelectorAll('input[name=type]').forEach(r=>r.addEventListener('change',()=>setType(r.value)));
 document.addEventListener('click',e=>{const a=e.target.closest('[data-type]');if(a&&a.tagName!=='INPUT')setType(a.dataset.type)});
 
-/* form: Formspree submit */
+/* form: submit to Google Sheet (Apps Script) */
 const st=$('status'),form=$('form');
+const parseCount=v=>{v=String(v).trim().toLowerCase().replace(/[, _]/g,'');const m=v.match(/^(\d+(?:\.\d+)?)([km]?)$/);if(!m)return NaN;return Math.round(parseFloat(m[1])*({k:1e3,m:1e6}[m[2]]||1))};
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   st.className='';
+  const type=form.type.value,fail=(msg,el)=>{st.className='err';st.textContent=msg;if(el)el.focus()};
   const name=$('f-name').value.trim(),email=$('f-email').value.trim();
-  if(!name||!/^\S+@\S+\.\S+$/.test(email)){st.className='err';st.textContent='Please add your name and a valid email.';return}
-  if(CONFIG.formspreeId==='YOUR_FORM_ID'){st.className='err';st.textContent='Form not connected yet: add your Formspree form ID in the script.';return}
+  if(!name)return fail('Please add your name.',$('f-name'));
+  if(!/^\S+@\S+\.\S+$/.test(email))return fail('Please add a valid email.',$('f-email'));
+  let followers='';
+  if(type==='creator'){
+    if(!$('f-handle').value.trim())return fail('Please add your main handle.',$('f-handle'));
+    followers=parseCount($('f-followers').value);
+    if(!Number.isFinite(followers))return fail('Please enter your follower count as a number, like 24500 or 24.5K.',$('f-followers'));
+    if(!$('f-niche').value)return fail('Please pick the niche closest to your content.',$('f-niche'));
+  }else if(!$('f-company').value.trim())return fail('Please add your company name.',$('f-company'));
+  if(!$('f-consent').checked)return fail('Please check the box so we can email you back.',$('f-consent'));
+  if(CONFIG.sheetUrl==='YOUR_SCRIPT_URL')return fail('Form not connected yet: add your Google Sheet script URL in the script.');
   const data=new FormData(form);
-  form.querySelectorAll('[data-for][hidden] [name]').forEach(el=>data.delete(el.name));
-  data.append('_subject',`New ${data.get('type')} inquiry from ${name}`);
+  form.querySelectorAll('[data-for][hidden] [name],[data-for][hidden][name]').forEach(el=>data.delete(el.name));
+  if(type==='creator')data.set('followers',followers);
   $('send').disabled=true;$('send').textContent='Sending…';
   try{
-    const res=await fetch('https://formspree.io/f/'+CONFIG.formspreeId,{method:'POST',body:data,headers:{Accept:'application/json'}});
-    if(!res.ok)throw 0;
-    form.reset();setType('creator');st.className='ok';st.textContent="Thanks! We got your message and will be in touch soon.";
+    await fetch(CONFIG.sheetUrl,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)});
+    form.reset();setType('creator');st.className='ok';st.textContent="Thanks! We got your application and will be in touch soon.";
   }catch{st.className='err';st.textContent=`Something went wrong. Please email us at ${CONFIG.email}.`}
   finally{$('send').disabled=false;$('send').textContent='Send message'}
 });
