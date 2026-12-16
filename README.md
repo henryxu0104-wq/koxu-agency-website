@@ -6,7 +6,7 @@ A single-page site: everything lives in `index.html` (HTML, CSS and JavaScript i
 
 Open `index.html` and find the block marked `EDIT THESE` near the bottom, inside `<script>`:
 
-- `CONFIG.sheetUrl` – the Google Apps Script web app URL (ends in `/exec`). Applications land in a Google Sheet, sorted into follower tiers. Setup steps are at the top of `google-sheet-script.gs`. Until it's set, the form shows a "not connected" message.
+- `CONFIG.sheetUrl` – the Google Apps Script web app URL (ends in `/exec`). Applications land in a Google Sheet, sorted into follower tiers. Until it's set, the form shows a "not connected" message.
 - `NICHES` – the niche list in the sign-up form.
 - `CONFIG.email` and `CONFIG.social` – contact email and social links.
 - `ROSTER` – the creators shown in the roster (handle, niches, bio, Instagram/TikTok links).
