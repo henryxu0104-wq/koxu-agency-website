@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KoXu Agency</title>
-<meta name="claude:search" content="A one-page website for KoXu Agency, a creator talent management agency, in blue and white. It has a hero with stacked creator phone cards, a scrolling values ticker, an about band, tabbed services for creators and brands, a searchable and filterable creator roster with profile popups, a FAQ, and a contact form that switches fields for creators or brands and saves applications to a Google Sheet. Like an influencer or talent agency landing page.">
+<meta name="claude:search" content="A one-page website for KoXu Agency, a creator talent management agency, in blue and white. It has a hero with stacked creator phone cards, a scrolling values ticker, an about band, tabbed services for creators and brands, a searchable and filterable creator roster with profile popups, a FAQ, a creator application form, a link to a separate brand brief page, and saves applications to a Google Sheet. Like an influencer or talent agency landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -138,6 +138,8 @@ textarea{min-height:120px;resize:vertical}
 #status{margin:0;font-weight:600}
 #status.ok{color:var(--acc)}#status.err{color:#c62828}
 .hp{position:absolute;left:-9999px}
+.brandbox{margin-top:28px;padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--card);max-width:440px}
+.brandbox b{font:700 19px "Plus Jakarta Sans",sans-serif}.brandbox p{color:var(--mute);margin:6px 0 16px;font-size:15px}.brandbox .note{margin:14px 0 0}.brandbox .note a{color:var(--acc);font-weight:600}
 .hint{font-size:12.5px;color:var(--mute);opacity:.85;margin-top:-2px}
 label.req::after{content:""}
 .req>span.l::after{content:" *";color:var(--acc)}
@@ -171,7 +173,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2)}
     <li><a href="#faq">FAQ</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <a class="btn" href="#contact" data-type="brand">Work with us</a>
+  <a class="btn" href="brands.html">For brands</a>
 </nav>
 </header>
 
@@ -181,8 +183,8 @@ footer{border-top:1px solid var(--line);background:var(--bg2)}
     <h1>KoXu Agency</h1>
     <p>Creator management for the next wave of beauty, lifestyle and fashion talent. We run the business side so creators can stay focused on making things people love.</p>
     <div class="ctas">
-      <a class="btn" href="#contact" data-type="creator">I'm a creator</a>
-      <a class="btn ghost" href="#contact" data-type="brand">I'm a brand</a>
+      <a class="btn" href="#contact">Apply as a creator</a>
+      <a class="btn ghost" href="brands.html">I'm a brand</a>
     </div>
   </div>
   <div class="stage" aria-hidden="true">
@@ -227,7 +229,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2)}
   <div class="wrap">
     <div class="rhead">
       <div><h2>Our creators</h2><p>A growing roster of voices across beauty, fashion, lifestyle and wellness. Tap a creator to see their profile.</p></div>
-      <a class="btn ghost" href="#contact" data-type="creator">Join the roster</a>
+      <a class="btn ghost" href="#contact">Join the roster</a>
     </div>
     <div class="tools">
       <input id="q" type="search" placeholder="Search creators" aria-label="Search creators">
@@ -247,7 +249,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2)}
     <p id="p-bio" style="color:var(--mute)"></p>
     <div class="tags" id="p-tags"></div>
     <div class="acts">
-      <a class="btn" id="p-book" href="#contact" data-type="brand">Book this creator</a>
+      <a class="btn" id="p-book" href="brands.html">Book this creator</a>
       <a class="btn ghost" id="p-ig" href="#" rel="noopener">Instagram</a>
       <a class="btn ghost" id="p-tt" href="#" rel="noopener">TikTok</a>
     </div>
@@ -255,8 +257,8 @@ footer{border-top:1px solid var(--line);background:var(--bg2)}
 </dialog>
 
 <section class="paths" id="paths">
-  <a href="#contact" data-type="creator"><h2>Creators</h2><p>Grow your audience, land better deals and build a business around your content.</p><span>Apply to join</span></a>
-  <a href="#contact" data-type="brand"><h2>Brands</h2><p>Work with creators who fit your product and run campaigns end to end with us.</p><span>Start a campaign</span></a>
+  <a href="#contact"><h2>Creators</h2><p>Grow your audience, land better deals and build a business around your content.</p><span>Apply to join</span></a>
+  <a href="brands.html"><h2>Brands</h2><p>Work with creators who fit your product and run campaigns end to end with us.</p><span>Start a campaign</span></a>
 </section>
 
 <section class="band" id="faq">
@@ -269,36 +271,34 @@ footer{border-top:1px solid var(--line);background:var(--bg2)}
 <section class="band alt" id="contact">
   <div class="wrap contact">
     <div>
-      <h2>Let's talk</h2>
-      <p>Whether you're a creator looking for management or a brand planning a campaign, send us a note and we'll get back to you.</p>
-      <p class="note" id="mail"></p>
+      <h2>Apply to join KoXu</h2>
+      <p>Tell us about you and your content. We review every application and reply by email if it's a fit.</p>
+      <div class="brandbox">
+        <b>Are you a brand?</b>
+        <p>Brand partnerships go through a separate brief so we can match you with the right creators.</p>
+        <a class="btn ghost" href="brands.html">Start a brand partnership</a>
+        <p class="note">Or email <a id="mail"></a></p>
+      </div>
     </div>
     <form id="form" novalidate>
-      <div class="seg" role="radiogroup" aria-label="I am a">
-        <label><input type="radio" name="type" value="creator" id="r-creator" checked><span>I'm a creator</span></label>
-        <label><input type="radio" name="type" value="brand" id="r-brand"><span>I'm a brand</span></label>
-      </div>
+      <input type="hidden" name="type" value="creator">
       <div class="row">
         <label class="req"><span class="l">Name</span><input id="f-name" name="name" required autocomplete="name"></label>
         <label class="req"><span class="l">Email</span><input id="f-email" name="email" type="email" required autocomplete="email"></label>
       </div>
-      <div class="row" data-for="creator">
+      <div class="row">
         <label class="req"><span class="l">Main handle</span><input id="f-handle" name="handle" placeholder="@yourname"></label>
         <label class="req"><span class="l">Main platform</span><select id="f-platform" name="platform"><option>TikTok</option><option>Instagram</option><option>YouTube</option><option>Twitch</option><option>X (Twitter)</option><option>Other</option></select></label>
       </div>
-      <div class="row" data-for="creator">
+      <div class="row">
         <label class="req"><span class="l">Followers on main platform</span><input id="f-followers" name="followers" inputmode="numeric" placeholder="e.g. 24,500 or 24.5K" autocomplete="off"><span class="hint">Your exact count. You can type 24500, 24,500 or 24.5K.</span></label>
         <label class="req"><span class="l">Niche</span><select id="f-niche" name="niche"></select><span class="hint">Pick the one that closest represents your niche.</span></label>
       </div>
-      <label data-for="creator">Link to your profile<input id="f-link" name="link" type="url" placeholder="https://www.tiktok.com/@yourname" autocomplete="url"></label>
-      <div class="row" data-for="brand" hidden>
-        <label class="req"><span class="l">Company</span><input id="f-company" name="company" autocomplete="organization"></label>
-        <label>Budget<select id="f-budget" name="budget"><option>Under $5K</option><option>$5K to $25K</option><option>$25K to $100K</option><option>$100K+</option></select></label>
-      </div>
+      <label>Link to your profile<input id="f-link" name="link" type="url" placeholder="https://www.tiktok.com/@yourname" autocomplete="url"></label>
       <label>A short message or anything else we need to know<textarea id="f-msg" name="message" placeholder="Optional"></textarea></label>
       <label class="check"><input type="checkbox" id="f-consent" name="consent" value="yes" required><span>I agree that KoXu Agency can email me about my application and future brand opportunities. *</span></label>
       <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div><button class="btn" type="submit" id="send">Send message</button></div>
+      <div><button class="btn" type="submit" id="send">Submit application</button></div>
       <p id="status" role="status"></p>
     </form>
   </div>
@@ -310,7 +310,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2)}
     <div class="foot">
       <div><a class="logo" href="#home"><i></i>KoXu</a><p class="note" style="margin-top:12px">Creator management and brand partnerships.</p></div>
       <div><h4>Agency</h4><ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#creators">Creators</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-      <div><h4>Work with us</h4><ul><li><a href="#contact" data-type="creator">For creators</a></li><li><a href="#contact" data-type="brand">For brands</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Work with us</h4><ul><li><a href="#contact">For creators</a></li><li><a href="brands.html">For brands</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div><h4>Follow</h4><ul id="social"></ul></div>
     </div>
     <div class="legal"><span>© <span id="yr"></span> KoXu Agency</span><span>Privacy · Terms</span></div>
@@ -324,7 +324,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2)}
 /* ===== EDIT THESE ===== */
 const CONFIG={
   sheetUrl:"YOUR_SCRIPT_URL",          // Google Apps Script web app URL (ends in /exec)
-  email:"hello@koxu.agency",            // placeholder address
+  email:"partnerships@koxuagency.com",
   social:{Instagram:"https://instagram.com/",TikTok:"https://tiktok.com/",LinkedIn:"https://linkedin.com/"}
 };
 const ROSTER=[ // sample creators: replace with your real talent
@@ -345,7 +345,7 @@ const FAQ=[
   ["How do I join as a creator?","Fill in the contact form with your handle and platform. We review every application and reply if it's a fit."],
   ["Is there a follower minimum?","Placeholder: set your own rule here, for example no hard minimum if engagement and content quality are strong."],
   ["How do you get paid?","Placeholder: explain your commission model, for example a percentage of the deals we bring in."],
-  ["What do brands need to get started?","Your product, goals and budget range. We'll come back with a creator shortlist and a plan."]
+  ["How do brands work with KoXu?","Fill out our brand partnership brief (the For brands button) or email partnerships@koxuagency.com. We review it and come back with a creator shortlist and a plan."]
 ];
 const NICHES=["Animals & Pets","Anime & Pop Culture","Art & Design","ASMR","Beauty & Makeup","Books","Business & Entrepreneurship","Cars & Automotive","Comedy & Entertainment","Dance","DIY & Crafts","Education","Family & Parenting","Fashion & Style","Finance & Investing","Fitness & Health","Food & Cooking","Gaming","Home & Interior","Lifestyle & Vlogs","Mental Health & Wellness","Music","Outdoors & Adventure","Photography & Film","Relationships","Skincare","Sports","Sustainability","Tech","Travel","UGC Creator","Other"];
 const VALUES=["Creator-first management","Honest, open deals","Brand partnerships","Content strategy","Built to grow with you"];
@@ -358,7 +358,7 @@ const niches=[...new Set(ROSTER.flatMap(r=>r.n))];
 
 $('tick').innerHTML=[...VALUES,...VALUES].map(v=>`<span>${esc(v)}</span>`).join('');
 $('yr').textContent=new Date().getFullYear();
-$('mail').textContent=CONFIG.email;
+$('mail').textContent=CONFIG.email;$('mail').href='mailto:'+CONFIG.email+'?subject='+encodeURIComponent('Brand partnership inquiry');
 $('social').innerHTML=Object.entries(CONFIG.social).map(([k,u])=>`<li><a href="${esc(u)}" rel="noopener">${esc(k)}</a></li>`).join('');
 $('f-niche').innerHTML='<option value="" disabled selected>Choose your niche</option>'+NICHES.map(n=>`<option>${esc(n)}</option>`).join('');
 
@@ -367,7 +367,7 @@ const count=(el,to)=>{let i=0;const step=()=>{i=Math.min(to,i+1);el.textContent=
 count($('s-creators'),ROSTER.length);count($('s-niches'),niches.length);
 
 /* services tabs */
-const showSvc=k=>{$('svcGrid').innerHTML=SERVICES[k].map(([i,t,d])=>`<div class="card"><div class="ic">${i}</div><h3>${t}</h3><p>${d}</p><a href="#contact" data-type="${k==='brands'?'brand':'creator'}">Get started</a></div>`).join('');document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k))};
+const showSvc=k=>{$('svcGrid').innerHTML=SERVICES[k].map(([i,t,d])=>`<div class="card"><div class="ic">${i}</div><h3>${t}</h3><p>${d}</p><a href="${k==='brands'?'brands.html':'#contact'}">${k==='brands'?'Start a partnership':'Apply now'}</a></div>`).join('');document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k))};
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>showSvc(b.dataset.k)));
 showSvc('creators');
 
@@ -397,19 +397,10 @@ $('roster').addEventListener('click',e=>{
 });
 $('close').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-$('p-book').addEventListener('click',()=>{dlg.close();$('f-msg').value=`Interested in working with @${$('p-name').textContent.slice(1)}.`});
+$('p-book').addEventListener('click',e=>{e.preventDefault();location.href='brands.html?creator='+encodeURIComponent($('p-name').textContent.slice(1))});
 
 /* FAQ */
 $('faqList').innerHTML=FAQ.map(([qq,a])=>`<details><summary>${esc(qq)}</summary><p>${esc(a)}</p></details>`).join('');
-
-/* form: creator/brand fields */
-const setType=t=>{
-  $('r-'+t).checked=true;
-  document.querySelectorAll('[data-for]').forEach(el=>el.hidden=el.dataset.for!==t);
-  $('f-msg').placeholder=t==='brand'?'Optional: your product, goals and timeline':'Optional';
-};
-document.querySelectorAll('input[name=type]').forEach(r=>r.addEventListener('change',()=>setType(r.value)));
-document.addEventListener('click',e=>{const a=e.target.closest('[data-type]');if(a&&a.tagName!=='INPUT')setType(a.dataset.type)});
 
 /* form: submit to Google Sheet (Apps Script) */
 const st=$('status'),form=$('form');
@@ -417,28 +408,27 @@ const parseCount=v=>{v=String(v).trim().toLowerCase().replace(/[, _]/g,'');const
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   st.className='';
-  const type=form.type.value,fail=(msg,el)=>{st.className='err';st.textContent=msg;if(el)el.focus()};
+  const fail=(msg,el)=>{st.className='err';st.textContent=msg;if(el)el.focus()};
   const name=$('f-name').value.trim(),email=$('f-email').value.trim();
   if(!name)return fail('Please add your name.',$('f-name'));
   if(!/^\S+@\S+\.\S+$/.test(email))return fail('Please add a valid email.',$('f-email'));
   let followers='';
-  if(type==='creator'){
+  {
     if(!$('f-handle').value.trim())return fail('Please add your main handle.',$('f-handle'));
     followers=parseCount($('f-followers').value);
     if(!Number.isFinite(followers))return fail('Please enter your follower count as a number, like 24500 or 24.5K.',$('f-followers'));
     if(!$('f-niche').value)return fail('Please pick the niche closest to your content.',$('f-niche'));
-  }else if(!$('f-company').value.trim())return fail('Please add your company name.',$('f-company'));
+  }
   if(!$('f-consent').checked)return fail('Please check the box so we can email you back.',$('f-consent'));
   if(CONFIG.sheetUrl==='YOUR_SCRIPT_URL')return fail('Form not connected yet: add your Google Sheet script URL in the script.');
   const data=new FormData(form);
-  form.querySelectorAll('[data-for][hidden] [name],[data-for][hidden][name]').forEach(el=>data.delete(el.name));
-  if(type==='creator')data.set('followers',followers);
+  data.set('followers',followers);
   $('send').disabled=true;$('send').textContent='Sending…';
   try{
     await fetch(CONFIG.sheetUrl,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)});
-    form.reset();setType('creator');st.className='ok';st.textContent="Thanks! We got your application and will be in touch soon.";
+    form.reset();st.className='ok';st.textContent="Thanks! We got your application and will be in touch soon.";
   }catch{st.className='err';st.textContent=`Something went wrong. Please email us at ${CONFIG.email}.`}
-  finally{$('send').disabled=false;$('send').textContent='Send message'}
+  finally{$('send').disabled=false;$('send').textContent='Submit application'}
 });
 
 /* nav: mobile menu, active section, back to top */

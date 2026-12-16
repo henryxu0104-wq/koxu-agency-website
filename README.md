@@ -1,13 +1,14 @@
 # KoXu Agency website
 
-A single-page site: everything lives in `index.html` (HTML, CSS and JavaScript in one file). No build step.
+Two pages: `index.html` (main site + creator application) and `brands.html` (multi-step brand partnership brief). Each page keeps its HTML, CSS and JavaScript in one file (HTML, CSS and JavaScript in one file). No build step.
 
 ## Editing content
 
 Open `index.html` and find the block marked `EDIT THESE` near the bottom, inside `<script>`:
 
 - `CONFIG.sheetUrl` – the Google Apps Script web app URL (ends in `/exec`). Applications land in a Google Sheet, sorted into follower tiers. Until it's set, the form shows a "not connected" message.
-- `NICHES` – the niche list in the sign-up form.
+- `NICHES` – the niche list in the creator form.
+- In `brands.html`, `CONFIG.sheetUrl` must be set to the same script URL, and `OPTIONS` holds every pick-list on the brand brief.
 - `CONFIG.email` and `CONFIG.social` – contact email and social links.
 - `ROSTER` – the creators shown in the roster (handle, niches, bio, Instagram/TikTok links).
 - `SERVICES`, `FAQ`, `VALUES` – service cards, FAQ questions and the scrolling ticker.
