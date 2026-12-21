@@ -296,7 +296,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2)}
       </div>
       <label>Link to your profile<input id="f-link" name="link" type="url" placeholder="https://www.tiktok.com/@yourname" autocomplete="url"></label>
       <label>A short message or anything else we need to know<textarea id="f-msg" name="message" placeholder="Optional"></textarea></label>
-      <label class="check"><input type="checkbox" id="f-consent" name="consent" value="yes" required><span>I agree that KoXu Agency can email me about my application and future brand opportunities. *</span></label>
+      <label class="check"><input type="checkbox" id="f-consent" name="consent" value="yes" required><span>I agree that KoXu Agency can email me about my application and brand opportunities, and can share my creator profile (name, handles, platform, follower count, niche, profile link and email) with brands, including brands that pay KoXu to find creators. I'm 13 or older, and if I'm under 18 I have a parent's permission. See the <a href="privacy.html" target="_blank" style="color:var(--acc);font-weight:600">Privacy Policy</a>. *</span></label>
       <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div><button class="btn" type="submit" id="send">Submit application</button></div>
       <p id="status" role="status"></p>
@@ -313,7 +313,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2)}
       <div><h4>Work with us</h4><ul><li><a href="#contact">For creators</a></li><li><a href="brands.html">For brands</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div><h4>Follow</h4><ul id="social"></ul></div>
     </div>
-    <div class="legal"><span>© <span id="yr"></span> KoXu Agency</span><span>Privacy · Terms</span></div>
+    <div class="legal"><span>© <span id="yr"></span> KoXu Agency</span><a href="privacy.html" style="text-decoration:none">Privacy Policy</a></div>
   </div>
 </footer>
 
@@ -419,7 +419,7 @@ form.addEventListener('submit',async e=>{
     if(!Number.isFinite(followers))return fail('Please enter your follower count as a number, like 24500 or 24.5K.',$('f-followers'));
     if(!$('f-niche').value)return fail('Please pick the niche closest to your content.',$('f-niche'));
   }
-  if(!$('f-consent').checked)return fail('Please check the box so we can email you back.',$('f-consent'));
+  if(!$('f-consent').checked)return fail('Please check the box to agree before applying.',$('f-consent'));
   if(CONFIG.sheetUrl==='YOUR_SCRIPT_URL')return fail('Form not connected yet: add your Google Sheet script URL in the script.');
   const data=new FormData(form);
   data.set('followers',followers);
